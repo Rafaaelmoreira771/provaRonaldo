@@ -1,5 +1,6 @@
-package com.example.ronaldoaula05imc02;
+package Laucher;
 
+import HelloApplication.HelloApplication;
 import javafx.application.Application;
 
 public class Launcher {

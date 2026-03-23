@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="Controler.HelloController" spacing="15">
+    <children>
+        <HBox>
+            <children>
+                <VBox>
+                    <children>
+                        <Label text="Nome"/>
+                        <TextField fx:id="txtNome"/>
+                        <Label text="Altura"/>
+                        <TextField fx:id="txtAltura"/>
+                        <Label text="Peso"/>
+                        <TextField fx:id="txtPeso"/>
+                    </children>
+                </VBox>
+                <Label fx:id="lblResultado" text="0.00"/>
+            </children>
+        </HBox>
+        <HBox>
+            <children>
+                <Button text="Calcular" onAction="#onCalcularClick"/>
+                <Button text="Salvar" onAction="#onSalvarClick"/>
+                <Button text="Carregar" onAction="#onCarregarClick"/>
+            </children>
+        </HBox>
+        <TableView fx:id="tabela">
+            <columns>
+                <TableColumn fx:id="colNome" text="Nome"/>
+                <TableColumn fx:id="colAltura" text="Altura"/>
+                <TableColumn fx:id="colPeso" text="Peso"/>
+                <TableColumn fx:id="colClassificacao" text="Classificação"/>
+                <TableColumn fx:id="colIMC" text="IMC"/>
+            </columns>
+        </TableView>
+    </children>
+</VBox>

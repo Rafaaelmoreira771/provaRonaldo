@@ -5,4 +5,12 @@ module com.example.ronaldoaula05imc02 {
 
     opens com.example.ronaldoaula05imc02 to javafx.fxml;
     exports com.example.ronaldoaula05imc02;
+    exports HelloApplication;
+    opens HelloApplication to javafx.fxml;
+    exports Controler;
+    opens Controler to javafx.fxml;
+    exports Laucher;
+    opens Laucher to javafx.fxml;
+    exports Pessoa;
+    opens Pessoa to javafx.fxml;
 }
