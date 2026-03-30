@@ -2,39 +2,46 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
-<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="Controler.HelloController" spacing="15">
-    <children>
-        <HBox>
-            <children>
-                <VBox>
-                    <children>
-                        <Label text="Nome"/>
-                        <TextField fx:id="txtNome"/>
-                        <Label text="Altura"/>
-                        <TextField fx:id="txtAltura"/>
-                        <Label text="Peso"/>
-                        <TextField fx:id="txtPeso"/>
-                    </children>
-                </VBox>
-                <Label fx:id="lblResultado" text="0.00"/>
-            </children>
-        </HBox>
-        <HBox>
-            <children>
-                <Button text="Calcular" onAction="#onCalcularClick"/>
-                <Button text="Salvar" onAction="#onSalvarClick"/>
-                <Button text="Carregar" onAction="#onCarregarClick"/>
-            </children>
-        </HBox>
-        <TableView fx:id="tabela">
-            <columns>
-                <TableColumn fx:id="colNome" text="Nome"/>
-                <TableColumn fx:id="colAltura" text="Altura"/>
-                <TableColumn fx:id="colPeso" text="Peso"/>
-                <TableColumn fx:id="colClassificacao" text="Classificação"/>
-                <TableColumn fx:id="colIMC" text="IMC"/>
-            </columns>
-        </TableView>
-    </children>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="Controller.HelloController"
+      espaçamento="15">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Fórmula -->
+    <HBox espaçamento="20">
+        <VBox espaçamento="5">
+            <Label text="ID:"/>
+            <TextField fx:id="txtId" promptText="Ex: 1"/>
+
+            <Label text="Nome:"/>
+            <TextField fx:id="txtNome" promptText="Ex: João Silva"/>
+
+            <Label text="Email:"/>
+            <TextField fx:id="txtEmail" promptText="Ex: joao@email.com"/>
+        </VBox>
+    </HBox>
+
+    <!-- Mensagem de feedback -->
+    <Label fx:id="lblResultado" text=""/>
+
+    <!-- BotÃĩes -->
+    <HBox spacing="10">
+        <Button text="Salvar Cliente" onAction="#onSalvarClick"/>
+        <Button text="Carregar" onAction="#onCarregarClick"/>
+    </HBox>
+
+    <!-- Tabela -->
+    <TableView fx:id="tabela" prefHeight="300">
+        <colunas>
+            <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="colNome" text="Nome" prefWidth="200"/>
+            <TableColumn fx:id="colEmail" text="Email" prefWidth="240"/>
+        </colunas>
+    </TableView>
+
 </VBox>

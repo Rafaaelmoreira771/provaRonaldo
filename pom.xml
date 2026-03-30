@@ -5,9 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.example</groupId>
-    <artifactId>ronaldoAula05-IMC02</artifactId>
+    <artifactId>ronaldoaula05imc02</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>ronaldoAula05-IMC02</name>
+    <name>ronaldoaula05imc02</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -57,11 +57,9 @@
                 <version>0.0.8</version>
                 <executions>
                     <execution>
-                        <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>com.example.ronaldoaula05imc02/HelloApplication.HelloApplication
-                            </mainClass>
+                            <mainClass>com.example.ronaldoaula05imc02/HelloApplication.HelloApplication</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>

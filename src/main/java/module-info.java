@@ -11,6 +11,6 @@ module com.example.ronaldoaula05imc02 {
     opens Controler to javafx.fxml;
     exports Laucher;
     opens Laucher to javafx.fxml;
-    exports Pessoa;
-    opens Pessoa to javafx.fxml;
+    exports Cliente;
+    opens Cliente to javafx.fxml;
 }

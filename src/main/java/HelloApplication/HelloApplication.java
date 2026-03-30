@@ -1,116 +1,150 @@
 package HelloApplication;
 
+import com.example.ronaldoaula05imc02.ClientesCsv;
 import javafx.application.Application;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import Pessoa.Pessoa;
-import java.util.List;
+import Cliente.Cliente;
 
 public class HelloApplication extends Application {
 
-    private TextField txtNome, txtAltura, txtPeso;
+    private TextField txtId, txtNome, txtEmail;
     private Label lblResultado;
-    private TableView<Pessoa> tabela;
-    private TableColumn<Pessoa, String> colNome, colClassificacao;
-    private TableColumn<Pessoa, Double> colAltura, colPeso, colIMC;
-    private List<Pessoa> listaPessoas = FXCollections.observableArrayList();
+    private TableView<Cliente> tabela;
+    private TableColumn<Cliente, Integer> colId;
+    private TableColumn<Cliente, String>  colNome, colEmail;
+
+    // ObservableList para a tabela atualizar automaticamente
+    private ObservableList<Cliente> listaClientes = FXCollections.observableArrayList();
 
     @Override
     public void start(Stage stage) {
-        // Campos
-        txtNome = new TextField();
-        txtAltura = new TextField();
-        txtPeso = new TextField();
-        lblResultado = new Label("0.00");
 
-        // Layout superior
+        // ── Campos de entrada ──────────────────────────────────
+        txtId    = new TextField();
+        txtNome  = new TextField();
+        txtEmail = new TextField();
+
+        txtId.setPromptText("Ex: 1");
+        txtNome.setPromptText("Ex: João Silva");
+        txtEmail.setPromptText("Ex: joao@email.com");
+
+        lblResultado = new Label("");
+
         VBox form = new VBox(5,
-                new Label("Nome"), txtNome,
-                new Label("Altura"), txtAltura,
-                new Label("Peso"), txtPeso
+                new Label("ID:"),    txtId,
+                new Label("Nome:"),  txtNome,
+                new Label("Email:"), txtEmail,
+                lblResultado
         );
+        form.setPrefWidth(280);
 
-        HBox top = new HBox(20, form, lblResultado);
+        // ── Botões ─────────────────────────────────────────────
+        Button btnSalvar    = new Button("Salvar Cliente");
+        Button btnCarregar  = new Button("Carregar");
+        HBox buttons = new HBox(10, btnSalvar, btnCarregar);
 
-        // Botões
-        Button btnCalcular = new Button("Calcular");
-        Button btnSalvar = new Button("Salvar");
-        Button btnCarregar = new Button("Carregar");
-        HBox buttons = new HBox(10, btnCalcular, btnSalvar, btnCarregar);
+        // ── Tabela ─────────────────────────────────────────────
+        tabela   = new TableView<>();
+        colId    = new TableColumn<>("ID");
+        colNome  = new TableColumn<>("Nome");
+        colEmail = new TableColumn<>("Email");
 
-        // Tabela - 5 COLUNAS
-        tabela = new TableView<>();
-        colNome = new TableColumn<>("Nome");
-        colAltura = new TableColumn<>("Altura");
-        colPeso = new TableColumn<>("Peso");
-        colClassificacao = new TableColumn<>("Classificação");
-        colIMC = new TableColumn<>("IMC");
-
+        colId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colNome.setCellValueFactory(new PropertyValueFactory<>("nome"));
-        colAltura.setCellValueFactory(new PropertyValueFactory<>("altura"));
-        colPeso.setCellValueFactory(new PropertyValueFactory<>("peso"));
-        colClassificacao.setCellValueFactory(new PropertyValueFactory<>("classificacao"));
-        colIMC.setCellValueFactory(new PropertyValueFactory<>("imc"));
+        colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
 
-        tabela.getColumns().addAll(colNome, colAltura, colPeso, colClassificacao, colIMC);
-        tabela.setItems(FXCollections.observableArrayList(listaPessoas));
+        colId.setPrefWidth(60);
+        colNome.setPrefWidth(200);
+        colEmail.setPrefWidth(240);
 
-        // Layout principal
-        VBox root = new VBox(15, top, buttons, tabela);
+        tabela.getColumns().addAll(colId, colNome, colEmail);
+        tabela.setItems(listaClientes);
+        tabela.setPlaceholder(new Label("Nenhum cliente cadastrado."));
+
+        // ── Layout principal ───────────────────────────────────
+        VBox root = new VBox(15, form, buttons, tabela);
         root.setPadding(new Insets(20));
 
-        // EVENTOS
-        btnCalcular.setOnAction(e -> calcularIMC());
-        btnSalvar.setOnAction(e -> salvar());
+        // ── Eventos ────────────────────────────────────────────
+        btnSalvar.setOnAction(e -> salvarCliente());
         btnCarregar.setOnAction(e -> carregar());
 
-        Scene scene = new Scene(root, 900, 600);
-        stage.setTitle("🩺 IMC - 5 Colunas");
+        Scene scene = new Scene(root, 560, 520);
+        stage.setTitle("Cadastro de Clientes");
         stage.setScene(scene);
         stage.show();
     }
 
-    private void calcularIMC() {
-        try {
-            String nome = txtNome.getText();
-            double altura = Double.parseDouble(txtAltura.getText().replace(",", "."));
-            double peso = Double.parseDouble(txtPeso.getText().replace(",", "."));
+    // ── Salvar cliente ─────────────────────────────────────────
+    private void salvarCliente() {
+        String idTexto    = txtId.getText().trim();
+        String nomeTexto  = txtNome.getText().trim();
+        String emailTexto = txtEmail.getText().trim();
 
-            Pessoa p = new Pessoa(nome, altura, peso);
-            lblResultado.setText(String.format("%.2f", p.getImc()));
-
-            listaPessoas.add(p);
-            tabela.setItems(FXCollections.observableArrayList(listaPessoas));
-
-        } catch (Exception ex) {
-            lblResultado.setText("Erro!");
+        // Validação: campos vazios
+        if (idTexto.isEmpty() || nomeTexto.isEmpty() || emailTexto.isEmpty()) {
+            mostrarMensagem("⚠ Todos os campos são obrigatórios!", Color.RED);
+            return;
         }
-    }
 
-    private void salvar() {
+        // Validação: ID numérico
+        int id;
         try {
-            com.example.ronaldoaula05imc02.ArquivoUtil.salvarDados(listaPessoas);
-            System.out.println("✅ Salvo com 5 colunas!");
+            id = Integer.parseInt(idTexto);
+        } catch (NumberFormatException e) {
+            mostrarMensagem("⚠ ID deve ser um número inteiro!", Color.RED);
+            return;
+        }
+
+        // Validação: ID duplicado
+        boolean duplicado = listaClientes.stream().anyMatch(c -> c.getId() == id);
+        if (duplicado) {
+            mostrarMensagem("⚠ ID " + id + " já existe!", Color.RED);
+            return;
+        }
+
+        // Criar cliente e adicionar na lista/tabela
+        Cliente cliente = new Cliente(id, nomeTexto, emailTexto);
+        listaClientes.add(cliente);
+
+        // Salvar no CSV
+        try {
+            ClientesCsv.salvarDados(listaClientes);
+            mostrarMensagem("✔ Cliente salvo com sucesso!", Color.GREEN);
         } catch (Exception e) {
-            System.out.println("Erro salvar: " + e.getMessage());
+            mostrarMensagem("✗ Erro ao salvar: " + e.getMessage(), Color.RED);
+            return;
         }
+
+        // Limpar campos
+        txtId.clear();
+        txtNome.clear();
+        txtEmail.clear();
+        txtId.requestFocus();
     }
 
+    // ── Carregar do CSV ────────────────────────────────────────
     private void carregar() {
         try {
-            listaPessoas.clear();
-            listaPessoas.addAll(com.example.ronaldoaula05imc02.ArquivoUtil.carregarDados());
-            tabela.setItems(FXCollections.observableArrayList(listaPessoas));
-            System.out.println("✅ Carregado!");
+            listaClientes.setAll(ClientesCsv.carregarDados());
+            mostrarMensagem("✔ Dados carregados com sucesso!", Color.GREEN);
         } catch (Exception e) {
-            System.out.println("Erro carregar: " + e.getMessage());
+            mostrarMensagem("✗ Erro ao carregar: " + e.getMessage(), Color.RED);
         }
+    }
+
+    private void mostrarMensagem(String texto, Color cor) {
+        lblResultado.setText(texto);
+        lblResultado.setTextFill(cor);
     }
 
     public static void main(String[] args) {
